@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>About Us - FootyGear Sports</title>
+        <link rel="stylesheet" href="static/styles.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                document.addEventListener('scroll', () => {
+                    let navBar = document.querySelector('nav');
+                    let logoImage = document.querySelector('#about-page-navbar img');
+                    let navLinks = document.querySelectorAll('#about-page-nav-text a');
+
+                    if (window.scrollY > 0) {
+                        navBar.style.backgroundColor = "white";
+                        navBar.style['boxShadow'] = '0 2px 10px rgba(0, 0, 0, 0.05)';
+                        logoImage.src = 'static/images/about-pages/kickzone-logo-dark.png';
+                        logoImage.width = '190';
+                        for (let i = 0; i < navLinks.length; i++) {
+                            navLinks[i].style.color = 'rgb(50, 50, 50)';
+                        }
+                    }
+
+                    else {
+                        navBar.style.backgroundColor = "transparent";
+                        navBar.style['boxShadow'] = 'none';
+                        logoImage.src = 'static/images/about-pages/kickzone-logo-light.png';
+                        logoImage.width = '200'
+                        for (let i = 0; i < navLinks.length; i++) {
+                            navLinks[i].style.color = 'rgb(255, 255, 255)';
+                        }
+                    }
+                })
+            })
+        </script>
+    </head>
+    <body id="about-page">
+        <nav>
+            <div id="about-page-navbar">
+                <div>
+                    <img src="static/images/image-removebg-preview.png" alt="KickZone Sports Logo" width="200" height="80">
+                </div>
+                <div id="about-page-nav-text">
+                    <ul>
+                        <li>
+                            <a href="index.html">Home</a>
+                        </li>
+                        <li>
+                            <a href="products.html">Products</a>
+                        </li>
+                        <li>
+                            <a href="index.html#services">Services</a>
+                        </li>
+                        <li>
+                            <a href="about.html">About</a>
+                        </li>
+                                <li><a href="cart.html">CART</a></li>
+
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div id="about-page-banner">
+            <div id="about-gradient-banner">
+                <div id="about-banner-content">
+                    <h1>About Us</h1>
+                    <h2>Premium Football Gear for Champions</h2>
+                </div>
+            </div>
+        </div>
+
+        <div id="about-page-content">
+            <div class="about-section" id="about-section-1">
+                <div class="about-section-content">
+                    <h1 class="about-section-title">Who We Are</h1>
+                    <div class="border-line about-border-centered"></div>
+                    <div class="about-text-container">
+                        <br>
+                        <p class="about-text">
+                            With a passion for the beautiful game and an unwavering commitment to quality, we curate a premium collection of footballs, boots, jerseys, and training gear designed to elevate your performance on the pitch. 
+                            At FootyGear Sports, we believe that excellence is not just a goal but a standard in today's competitive football world.
+                        </p>
+                        <br>
+                        <p class="about-text">
+                            We are dedicated to empowering athletes by providing authentic, professional-grade equipment that transforms your game into a showcase of skill and passion.
+                            Each product in our collection is sourced from the world's leading sports manufacturers, ensuring durability, innovation, and, above all, performance that champions demand.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-section" id="about-section-2">
+                <div class="about-section-content" id="about-section-2-content">
+                    <h1 class="about-section-title">What We Do</h1>
+                    <div class="border-line"></div>
+                    <div class="about-text-container">
+                        <br>
+                        <p class="about-text">
+                            Our team of sports enthusiasts combines cutting-edge technology with timeless football tradition to deliver gear that seamlessly integrates into any playing style, from grassroots beginners to elite professionals. Whether you're striking with precision boots engineered for speed, wearing the colors of your favorite club, or training with match-quality footballs, FootyGear Sports promises to fuel your football journey with authentic equipment trusted by athletes worldwide.
+                        </p>
+                    </div>
+                </div>
+                <div id="about-section-2-image">
+                    <img alt="football-stadium" src="static/images/about-pages/football-action.jpg" width="auto" height="400px">
+                </div>
+            </div>
+            
+            
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

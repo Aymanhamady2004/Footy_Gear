@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FootyGear</title>
+    <link rel="stylesheet" href="static/styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+</head>
+<body>
+    <nav class="navcheck">
+        <div class="navbar">
+            <div><img src="static/images/image-removebg-preview.png" width="260" height="60" alt="KickZone Sports"></div>
+            <div>
+                <ul>
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="products.html">PRODUCTS</a></li>
+                    <li><a href="cart.html">CART</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="confirmation-container">
+        <div class="success-icon">✓</div>
+        <h1>Thank You! Your Order Has Been Placed</h1>
+        <p>We’ve received your order and will process it shortly.</p>
+
+        <div class="order-details" id="orderDetails">
+        </div>
+
+        <a href="index.html" class="btn-home">Continue Shopping</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const order = JSON.parse(localStorage.getItem('currentOrder'));
+            if (!order) {
+                document.getElementById('orderDetails').innerHTML = '<p>No order found.</p>';
+                return;
+            }
+
+            let itemsHtml = '<strong>Order ID:</strong> ' + order.id + '<br>';
+            itemsHtml += '<strong>Date:</strong> ' + order.date + '<br><br>';
+            itemsHtml += '<strong>Items:</strong><br>';
+            order.items.forEach(item => {
+                itemsHtml += `- ${item.quantity} × ${item.name} ($${item.price.toFixed(2)})<br>`;
+            });
+            itemsHtml += '<br><strong>Total:</strong> $' + order.total.toFixed(2);
+
+            document.getElementById('orderDetails').innerHTML = itemsHtml;
+        });
+    </script>
+</body>
+</html>
